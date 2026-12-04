@@ -89,8 +89,7 @@ NAG_HOURS = {19, 21, 23}  # local hours to remind at; the cron runs hourly
 
 def main():
     now = datetime.now(TZ)
-    manual_test = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"  # TEMP: test only
-    if now.hour not in NAG_HOURS and not manual_test:
+    if now.hour not in NAG_HOURS:
         return 0
     dates = github_commit_dates()
     streak = current_streak(dates, now.date())

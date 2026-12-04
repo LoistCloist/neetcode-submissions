@@ -7,7 +7,7 @@ name: NeetCode nag
 on:
   schedule:
     - cron: "0 23,0-5 * * *"
-  workflow_dispatch: {}   # lets you trigger it manually to test
+  workflow_dispatch: {}   # manual run; still only notifies at 7/9/11pm
 
 permissions:
   contents: read
