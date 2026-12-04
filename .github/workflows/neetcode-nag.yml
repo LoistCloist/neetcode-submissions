@@ -1,0 +1,28 @@
+# Put this at .github/workflows/neetcode-nag.yml in your NeetCode sync repo,
+# with neetcode_nag.py at the repo root.
+# Cron is UTC and has no DST, so this runs every hour from 23:00 to 05:00 UTC
+# and neetcode_nag.py exits quietly unless it's 7pm, 9pm or 11pm in TZ_NAME.
+# That keeps the reminders at the same local times all year.
+name: NeetCode nag
+on:
+  schedule:
+    - cron: "0 23,0-5 * * *"
+  workflow_dispatch: {}   # lets you trigger it manually to test
+
+permissions:
+  contents: read
+
+jobs:
+  nag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python neetcode_nag.py
+        env:
+          NEETCODE_REPO: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TZ_NAME: America/New_York
